@@ -1,6 +1,6 @@
 # Do higher rideshare bills change whether passengers tip?
 
-Daqian Chen, ECON 5200, December 6, 2026
+Daqian Chen, ECON 5200, final project
 
 Repository: [DaqianChen66/econ5200-final](https://github.com/DaqianChen66/econ5200-final)
 
@@ -8,6 +8,22 @@ This project studies how the pre-tip rideshare bill affects the probability of a
 positive recorded tip. The January 6, 2026 Chicago congestion-zone expansion
 provides an instrument for bill amount. The analysis covers completed local
 rides and allows the estimated price effect to have either sign.
+
+## Final deliverables
+
+- [Executive summary and technical report (PDF)](Executive_Summary_and_Technical_Report.pdf)
+- [Final analysis notebook](Final_Analysis.ipynb)
+- [Streamlit dashboard](https://econ5200-final-jwyesq9bmnmguimpgd8hje.streamlit.app/)
+- [Five-minute video](https://youtu.be/ZjwaJ0X98rY)
+- [AI methodology appendix (PDF)](AI_Methodology_Appendix.pdf)
+- [AI methodology appendix (Markdown)](AI_Methodology_Appendix.md)
+
+## Peer Q&A
+
+- [Question on pitcher selection](https://github.com/Zach-Kaplan44/econ5200-mlb-sticky-stuff-crackdown/issues/4)
+- [Question on the milk drinks placebo](https://github.com/clark-julia/econ5200-final-project/issues/2)
+- [Response on fee presentation and tipping](https://github.com/DaqianChen66/econ5200-final/issues/1)
+- [Response on comparison-area bill declines](https://github.com/DaqianChen66/econ5200-final/issues/2)
 
 ## Files
 
@@ -17,10 +33,20 @@ rides and allows the estimated price effect to have either sign.
 | `trips_clean.csv` | Cleaned observations for both milestones |
 | `Milestone1_Proposal.pdf` | Research proposal |
 | `Milestone1_EDA.ipynb` | Descriptive analysis and first-stage feasibility tests |
-| `Milestone2_Analysis.ipynb` | IV estimates, robustness, sensitivity and identification threats |
+| `Milestone2_Analysis.ipynb` | IV estimates, robustness, identification threats and Part 5 export |
+| `Final_Analysis.ipynb` | Final analysis, peer Q&A checks and executive summary |
+| `Executive_Summary_and_Technical_Report.pdf` | Executive summary and technical report |
+| `AI_Methodology_Appendix.pdf` | Four P.R.I.M.E. entries |
+| `AI_Methodology_Appendix.md` | Text version of the AI appendix |
+| `src/analysis.py` | Reusable estimation functions and command-line analysis |
+| `results.json` | Numerical results written by the analysis and read by the app |
+| `app.py` | Streamlit what-if prototype; reads results without fitting models |
+| `requirements.txt` | Python dependencies |
 
-Keep the CSV and notebooks together. Each notebook runs independently and
-displays its tables and figures within the file.
+Keep the project files in the layout shown above, including the `src`
+directory. The notebooks retain their tables and figures; `results.json` is also
+written as a real file for the dashboard. Unrelated local documents are not
+submission inputs.
 
 ## Design and findings
 
@@ -71,36 +97,90 @@ about fee displays and recommended tips is unavailable. The proposal's
 provisional 1-percentage-point decision threshold cannot be established from the
 current imprecise estimate.
 
-## Run the notebooks
+## Reproduce the analysis
 
-The tested environment is Python 3.12. Install these packages in the environment
-used by your notebook kernel:
+Use Python 3.12. From the directory containing this README, install dependencies:
 
 ```bash
-python -m pip install numpy==2.5.5 pandas==3.1.2 scipy==1.18.1 statsmodels==0.15.0 matplotlib==3.11.2 nbformat==5.11.1 ipykernel==7.4.0
+python -m pip install -r requirements.txt
 ```
+
+The single command that reproduces **`results.json`** is:
+
+```bash
+python -m src.analysis
+```
+
+The command reads `trips_clean.csv`, runs the IV analysis and its checks, and writes
+`results.json`. It needs no API token or data download. The JSON stores the
+estimate and SE in probability units per dollar, along with the exported
+date-cluster confidence interval, sample size, diagnostics and assumptions.
+Multiply probability units by 100 to obtain percentage points.
+
+Alternatively, open `Milestone2_Analysis.ipynb` in Jupyter or VS Code, select the
+same Python environment, and choose **Run All**. Its **Part 5: The Streamlit
+Dashboard** writes `results.json` for the app. The functions it imports are in
+`src/analysis.py`; keep that module with the project. Milestone 2 does not require
+running Milestone 1 first.
 
 ### Google Colab
 
-1. Open either notebook in Colab.
-2. Select **Runtime > Run all**. If the CSV is missing, the first cell opens a
-   file picker. Select `trips_clean.csv` from your computer.
-3. Wait for the tables and figures to appear.
+Open the notebook and select **Runtime > Run all**. Upload `trips_clean.csv` when
+prompted. For Milestone 2, also upload `analysis.py` from the `src` directory when
+the module-upload prompt appears. The notebook places it under `src/` in the
+runtime. Opening a notebook from Drive or GitHub does not automatically copy its
+CSV or analysis module into the runtime. A reset runtime may need these files
+again. Milestone 1 uses the CSV only.
 
-Opening a notebook from your computer, Drive or GitHub does not place its CSV in
-the runtime. Upload the CSV when prompted; a reset runtime may need it again.
-The open notebook requires no second on-disk copy. See
-[Colab's file-upload example](https://colab.research.google.com/notebooks/io.ipynb).
+Part 5 writes `results.json` into the Colab working directory. Download the JSON
+from Colab's Files panel if you ran the analysis there, then include it with the
+app in the repository. See [Colab's file-upload example](https://colab.research.google.com/notebooks/io.ipynb).
 
-### Local Jupyter or VS Code
+### Local notebook paths
 
-Open the notebook from the directory containing the CSV, select the Python
-environment above, and choose **Run All**. If the interface starts elsewhere,
-set `DATA_FILE` in the first cell to your actual CSV path, for example:
+Launch the notebook from the project directory. If the interface starts elsewhere,
+set `DATA_FILE` in its first cell to your actual CSV path, for example:
 
 ```python
 DATA_FILE = Path(r"C:\path\to\trips_clean.csv")
 ```
+
+Keep `src/analysis.py` available to Milestone 2 as well. Running the command-line
+analysis from the project directory is the simplest way to reproduce the JSON.
+
+## Run the Streamlit prototype
+
+After generating `results.json`, run:
+
+```bash
+python -m streamlit run app.py
+```
+
+The app reads `results.json` next to `app.py`; it does not load the trip data or fit
+a model. Its what-if inputs are a proposed dollar change in the pre-tip bill and
+the number of rides affected. It scales the exported local IV coefficient and
+confidence interval to show:
+
+- the change in positive recorded-tip probability, in percentage points;
+- the expected additional rides with positive recorded tips, with its interval.
+
+For a **$1** increase affecting **1,000 rides**, the conditional point estimate is
+about **34.67 additional positive recorded-tip rides**, with date-cluster 95%
+interval about **[-6.54, 75.89]**. This is an expected change, not an observed
+count. Negative interval endpoints are retained. The calculations use the
+exported confidence interval rather than substituting a new normal approximation.
+
+The scenario assumes a constant local slope. A binary instrument does not
+identify the complete price-response curve. The average first-stage bill shift
+is $1.152; this is a reference scale, not proof that all smaller changes are
+identified. Larger changes are additional extrapolation. The app reports the
+inconclusive result and identification limits rather than presenting a permanent
+pricing recommendation. It does not estimate cash tips, tip amounts or earnings.
+
+For submission, include `app.py`, `results.json`, `requirements.txt` and
+`src/analysis.py` in the repository as well as the notebooks and data.
+The submitted repository must contain the JSON file itself. Local launch and
+public deployment are separate steps.
 
 ## Data dictionary
 
@@ -111,7 +191,7 @@ identifiers as strings.
 
 Use **`analysis_sample == 1`** for bill and tipping regressions. These 32,600
 nonshared trips have valid observed amounts, positive distance and duration, and
-constructed analysis variables. The notebooks select dates and hours from this
+constructed analysis variables. The analysis selects dates and hours from this
 cleaned base. The remaining 693 rows have `analysis_sample == 0` and support the
 sharing diagnostic. They include shared requests and reports without valid
 amounts. Their bill, tip, distance and duration fields are blank and never enter
@@ -156,7 +236,7 @@ Both endpoint tract polygons had to fit wholly within one of two study
 rectangles: new-area longitude [-87.660, -87.635], latitude [41.940, 41.974];
 control longitude [-87.700, -87.676], same latitude. The resulting nine new-area
 and eight control tracts form a conservative local subset. Hidden and
-boundary-crossing tracts were excluded. Each notebook records the tract lookup
+boundary-crossing tracts were excluded. The analysis records the tract lookup
 and historical attrition audit.
 
 Cleaning retained nonshared requests, positive distance and duration,
@@ -188,20 +268,13 @@ The geographic input snapshot SHA256 was
 
 ## Reproducibility
 
-Both notebooks were checked in fresh kernels in an isolated Python 3.12.16
-environment, with only the CSV in each working directory. Numerical tables and
-summaries were compared with reference results using relative tolerance 1e-8 and
-absolute tolerance 1e-10. The notebooks include independent numerical checks of
-the IV implementation and display their executed results. The Colab upload
-branch was tested with a simulated upload rather than a live browser session.
+The analysis includes independent numerical checks of the IV implementation and
+retains the primary estimate and unsuccessful specifications. The command above
+recreates the exported results from the cleaned observations. It does not redo
+the original download, polygon classification or excluded broad-box records;
+those steps require the acquisition archive. Reproducible computation and
+credible causal identification remain separate requirements.
 
-The five files reproduce analysis from the cleaned observations. Recreating the
-original download, polygon classification or excluded broad-box records requires
-the acquisition archive. The audit documents those earlier losses. Reproducible
-computation and credible causal identification remain separate requirements.
-
-##video
-https://youtu.be/ZjwaJ0X98rY
-
-##app
-https://econ5200-final-jwyesq9bmnmguimpgd8hje.streamlit.app/
+The app's outputs are arithmetic transformations of the exported estimate and
+interval. Running the app cannot establish exclusion or resolve the disagreement
+between dependence assumptions.
