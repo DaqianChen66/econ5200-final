@@ -199,3 +199,6 @@ The five files reproduce analysis from the cleaned observations. Recreating the
 original download, polygon classification or excluded broad-box records requires
 the acquisition archive. The audit documents those earlier losses. Reproducible
 computation and credible causal identification remain separate requirements.
+
+##video
+https://youtu.be/ZjwaJ0X98rY
