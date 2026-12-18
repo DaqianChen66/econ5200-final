@@ -202,3 +202,6 @@ computation and credible causal identification remain separate requirements.
 
 ##video
 https://youtu.be/ZjwaJ0X98rY
+
+##app
+https://econ5200-final-jwyesq9bmnmguimpgd8hje.streamlit.app/
