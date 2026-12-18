@@ -1,0 +1,739 @@
+{
+  "question": "How does the pre-tip rideshare bill amount affect the probability of a positive recorded tip?",
+  "design": "Conditional IV / 2SLS, one policy-eligibility instrument",
+  "treatment": "Recorded pre-tip bill, fare+additional_charges",
+  "outcome": "Positive recorded tip indicator",
+  "instrument": "NewArea*Post",
+  "estimate": 0.03467184791263511,
+  "se": 0.0207220747179147,
+  "n": 16395,
+  "unit": "probability per $1; multiply by 100 for percentage points",
+  "date_cluster_95_interval": [
+    -0.006543525263081801,
+    0.07588722108835202
+  ],
+  "date_cluster_p_value": 0.0980562405480029,
+  "baseline_probability": 0.3061299176578225,
+  "first_stage": 1.1517879482763205,
+  "first_stage_F_conventional": 31.879425452520742,
+  "reduced_form": 0.03993461657024262,
+  "AR_confidence_sets": {
+    "date": {
+      "intervals_probability_per_dollar": [
+        [
+          -0.007817049308238327,
+          0.07933103131980333
+        ]
+      ],
+      "text_pp_per_dollar": "[-0.782, 7.933]",
+      "bounded": true,
+      "quadratic_coefficients": [
+        1.187619434110964,
+        -0.0849313948475965,
+        -0.0007364838831292663
+      ],
+      "confidence_level": 0.95,
+      "note": "Cluster/asymptotic AR-type score inversion; robust to weak relevance, conditional on valid IV and covariance assumptions."
+    },
+    "HAC7": {
+      "intervals_probability_per_dollar": [
+        [
+          -0.005099482827703368,
+          0.0679253778959877
+        ]
+      ],
+      "text_pp_per_dollar": "[-0.510, 6.793]",
+      "bounded": true,
+      "quadratic_coefficients": [
+        1.250264464701221,
+        -0.0785489840669236,
+        -0.00043307197910223087
+      ],
+      "confidence_level": 0.95,
+      "note": "Cluster/asymptotic AR-type score inversion; robust to weak relevance, conditional on valid IV and covariance assumptions."
+    }
+  },
+  "event_tests": {
+    "Y": {
+      "target": "Y",
+      "pretrend_F": 1.7938244688538538,
+      "df_num": 5,
+      "df_den": 83,
+      "p_value": 0.1230460663576213,
+      "limitation": "Nominal clustered joint pretrend diagnostic; nonrejection does not establish counterfactual parallel trends."
+    },
+    "D": {
+      "target": "D",
+      "pretrend_F": 1.2056877675602982,
+      "df_num": 5,
+      "df_den": 83,
+      "p_value": 0.3137441512843256,
+      "limitation": "Nominal clustered joint pretrend diagnostic; nonrejection does not establish counterfactual parallel trends."
+    }
+  },
+  "wild_first_stage": {
+    "test": "First-stage pi=0",
+    "response": "D",
+    "origin_clusters": 17,
+    "draws": 9999,
+    "seed": 5200,
+    "observed_t": 7.429507684438513,
+    "p_value": 0.0007,
+    "minimum_MC_p": 0.0001,
+    "limitation": "Null-imposed origin wild cluster bootstrap-t, conditional on origin-cluster independence; not randomization of policy geography."
+  },
+  "wild_AR_beta_zero": {
+    "test": "AR-type null beta=0.0",
+    "response": "Y-null_beta*D",
+    "origin_clusters": 17,
+    "draws": 9999,
+    "seed": 5200,
+    "observed_t": 4.842218515933779,
+    "p_value": 0.0023,
+    "minimum_MC_p": 0.0001,
+    "limitation": "Null-imposed origin wild cluster bootstrap-t, conditional on origin-cluster independence; not randomization of policy geography."
+  },
+  "sensitivity": {
+    "direct_effect_erasing_point_pp": 3.9934616570242625,
+    "formula": "beta(delta)=(reduced_form-delta)/first_stage",
+    "limitation": "Illustrative direct-effect scenarios; no empirical bound on delta is asserted. Intervals condition on a fixed delta."
+  },
+  "inference_disagreement": "Origin wild AR-type beta=0 rejects under origin independence; primary date-cluster and HAC IV intervals include zero. Primary inference is not selected from these results.",
+  "reduced_form_confounding_strength": {
+    "target": "Reduced-form coefficient on Z in Y~Z+FE; not the price coefficient in 2SLS",
+    "RV_point_common_partial_R2": 0.013687443991139386,
+    "RF_point_pp": 3.9934616570242625,
+    "partial_R2_formula": "Bias magnitude = sqrt(qY*qZ/(1-qZ))*sqrt(SSE_RF/SS_Z_residual)",
+    "primary_already_includes_zero": true,
+    "statistical_significance_statement": "No additional confounding is needed to lose 5% significance: the primary interval already includes zero.",
+    "limitation": "RV refers only to erasing the reduced-form numerator under an omitted linear scalar. Unknown U may also change the first stage. FE blocks are joint observed associations, not formal latent-variable bounds; multiples are explicitly assumed calibration, not a sensemakr bound."
+  },
+  "observed_control_benchmarks": [
+    {
+      "observed_control_block": "route",
+      "partial_R2_Z_given_other_FE": 0.5412666792889709,
+      "partial_R2_Y_given_Z_other_FE": 0.046390387583222115,
+      "RF_without_block_pp": -4.904062235763843,
+      "RF_shift_from_full_pp": -8.897523892788106,
+      "equal_R2_multiple_to_erase_point": 0.08495203348432147,
+      "admissible_equal_multiple": true
+    },
+    {
+      "observed_control_block": "date",
+      "partial_R2_Z_given_other_FE": 0.8876812990563868,
+      "partial_R2_Y_given_Z_other_FE": 0.0072936379330995615,
+      "RF_without_block_pp": -0.020710238714980834,
+      "RF_shift_from_full_pp": -4.014171895739243,
+      "equal_R2_multiple_to_erase_point": 0.15875596577935,
+      "admissible_equal_multiple": true
+    },
+    {
+      "observed_control_block": "how",
+      "partial_R2_Z_given_other_FE": 0.006223680904527518,
+      "partial_R2_Y_given_Z_other_FE": 0.005127036111711725,
+      "RF_without_block_pp": 3.8453646747683665,
+      "RF_shift_from_full_pp": -0.1480969822558957,
+      "equal_R2_multiple_to_erase_point": 2.4213688336623322,
+      "admissible_equal_multiple": true
+    }
+  ],
+  "observed_placebo_outcome_benchmarks": [
+    {
+      "observed_benchmark": "night_placebo_42d",
+      "RF_Y_pp": 7.511531769579322,
+      "SE_date_pp": 5.537989542408779,
+      "CI_low_pp": -3.503306693302392,
+      "CI_high_pp": 18.526370232461037,
+      "p_value": 0.17866146539104213,
+      "absolute_benchmark_pp": 7.511531769579322,
+      "multiple_erasing_primary_point": 0.5316441146128459
+    },
+    {
+      "observed_benchmark": "prepolicy_date_placebo_21d",
+      "RF_Y_pp": 1.538823929209154,
+      "SE_date_pp": 3.629806334141022,
+      "CI_low_pp": -5.791718677356258,
+      "CI_high_pp": 8.869366535774565,
+      "p_value": 0.673824862989354,
+      "absolute_benchmark_pp": 1.538823929209154,
+      "multiple_erasing_primary_point": 2.5951387817816283
+    }
+  ],
+  "conditional_IV_sensitivity_bounds": [
+    {
+      "observed_benchmark": "night_placebo_42d",
+      "assumed_multiple": 0.0,
+      "assumed_abs_delta_bound_pp": 0.0,
+      "conditional_point_lower_pp_per_dollar": 3.467184791263511,
+      "conditional_point_upper_pp_per_dollar": 3.467184791263511,
+      "date_AR_sensitivity_envelope_pp_per_dollar": "[-0.782, 7.933]"
+    },
+    {
+      "observed_benchmark": "night_placebo_42d",
+      "assumed_multiple": 0.25,
+      "assumed_abs_delta_bound_pp": 1.8778829423948304,
+      "conditional_point_lower_pp_per_dollar": 1.8367779570844167,
+      "conditional_point_upper_pp_per_dollar": 5.097591625442606,
+      "date_AR_sensitivity_envelope_pp_per_dollar": "[-2.597, 9.839]"
+    },
+    {
+      "observed_benchmark": "night_placebo_42d",
+      "assumed_multiple": 0.5,
+      "assumed_abs_delta_bound_pp": 3.755765884789661,
+      "conditional_point_lower_pp_per_dollar": 0.20637112290532228,
+      "conditional_point_upper_pp_per_dollar": 6.727998459621701,
+      "date_AR_sensitivity_envelope_pp_per_dollar": "[-4.492, 11.819]"
+    },
+    {
+      "observed_benchmark": "night_placebo_42d",
+      "assumed_multiple": 1.0,
+      "assumed_abs_delta_bound_pp": 7.511531769579322,
+      "conditional_point_lower_pp_per_dollar": -3.0544425454528668,
+      "conditional_point_upper_pp_per_dollar": 9.988812127979891,
+      "date_AR_sensitivity_envelope_pp_per_dollar": "[-8.502, 15.972]"
+    },
+    {
+      "observed_benchmark": "night_placebo_42d",
+      "assumed_multiple": 2.0,
+      "assumed_abs_delta_bound_pp": 15.023063539158644,
+      "conditional_point_lower_pp_per_dollar": -9.576069882169245,
+      "conditional_point_upper_pp_per_dollar": 16.510439464696265,
+      "date_AR_sensitivity_envelope_pp_per_dollar": "[-17.164, 24.808]"
+    },
+    {
+      "observed_benchmark": "prepolicy_date_placebo_21d",
+      "assumed_multiple": 0.0,
+      "assumed_abs_delta_bound_pp": 0.0,
+      "conditional_point_lower_pp_per_dollar": 3.467184791263511,
+      "conditional_point_upper_pp_per_dollar": 3.467184791263511,
+      "date_AR_sensitivity_envelope_pp_per_dollar": "[-0.782, 7.933]"
+    },
+    {
+      "observed_benchmark": "prepolicy_date_placebo_21d",
+      "assumed_multiple": 0.25,
+      "assumed_abs_delta_bound_pp": 0.3847059823022885,
+      "conditional_point_lower_pp_per_dollar": 3.133177144388919,
+      "conditional_point_upper_pp_per_dollar": 3.801192438138104,
+      "date_AR_sensitivity_envelope_pp_per_dollar": "[-1.147, 8.317]"
+    },
+    {
+      "observed_benchmark": "prepolicy_date_placebo_21d",
+      "assumed_multiple": 0.5,
+      "assumed_abs_delta_bound_pp": 0.769411964604577,
+      "conditional_point_lower_pp_per_dollar": 2.7991694975143266,
+      "conditional_point_upper_pp_per_dollar": 4.135200085012696,
+      "date_AR_sensitivity_envelope_pp_per_dollar": "[-1.516, 8.705]"
+    },
+    {
+      "observed_benchmark": "prepolicy_date_placebo_21d",
+      "assumed_multiple": 1.0,
+      "assumed_abs_delta_bound_pp": 1.538823929209154,
+      "conditional_point_lower_pp_per_dollar": 2.131154203765142,
+      "conditional_point_upper_pp_per_dollar": 4.80321537876188,
+      "date_AR_sensitivity_envelope_pp_per_dollar": "[-2.264, 9.489]"
+    },
+    {
+      "observed_benchmark": "prepolicy_date_placebo_21d",
+      "assumed_multiple": 2.0,
+      "assumed_abs_delta_bound_pp": 3.077647858418308,
+      "conditional_point_lower_pp_per_dollar": 0.7951236162667729,
+      "conditional_point_upper_pp_per_dollar": 6.139245966260249,
+      "date_AR_sensitivity_envelope_pp_per_dollar": "[-3.799, 11.096]"
+    }
+  ],
+  "robustness_audit": [
+    {
+      "check": "Outcome pretrends",
+      "what_could_overturn": "Prior differential tipping movements could invalidate the comparison.",
+      "observed_result": "Y joint pretrend p=0.123.",
+      "implication": "Not rejected, but wide lead intervals cannot prove comparable counterfactual trends."
+    },
+    {
+      "check": "Fixed time windows",
+      "what_could_overturn": "A sign reversal, loss of relevance or materially changing precision could defeat a stable-effect claim.",
+      "observed_result": "28d: 4.66 pp/$1, p=0.031; 42d: 3.47 pp/$1, p=0.098; 56d: 2.76 pp/$1, p=0.159",
+      "implication": "28-day inference is more favorable; 42-day primary and 56-day intervals include zero. Do not promote the favorable window."
+    },
+    {
+      "check": "Drop transition week",
+      "what_could_overturn": "If the price result comes only from transition-period composition, removal can attenuate or reverse it.",
+      "observed_result": "IV=2.32 pp/$1; date CI [-2.55, 7.19].",
+      "implication": "Point estimate attenuates; the interval remains inconclusive."
+    },
+    {
+      "check": "Untaxed-night placebo",
+      "what_could_overturn": "A relative shift where the fee does not apply warns that local pricing or interference matters.",
+      "observed_result": "D=-0.963, p=0.022; Y RF=7.51 pp, p=0.179.",
+      "implication": "The price placebo actually raises a warning. The Y result is imprecise; do not subtract it or treat it as proof of daytime bias."
+    },
+    {
+      "check": "Fake pre-policy date",
+      "what_could_overturn": "A clear pre-policy Z-Y association would challenge causal timing.",
+      "observed_result": "Y RF=1.54 pp, p=0.674; F=0.0128; AR set all real.",
+      "implication": "No precise placebo tipping effect; its weak-IV ratio is not a causal estimate."
+    },
+    {
+      "check": "Leave one tract out",
+      "what_could_overturn": "One influential tract could reverse or dominate the estimated price effect.",
+      "observed_result": "17 omissions; point range [1.76, 4.86] pp/$1.",
+      "implication": "Point signs stay positive, while reported uncertainty and identification concerns remain."
+    },
+    {
+      "check": "Dependence assumptions",
+      "what_could_overturn": "A significant result can disappear under credible shared-shock uncertainty.",
+      "observed_result": "Primary date p=0.098; origin wild AR p=0.0023.",
+      "implication": "Inference changes. The primary date result and HAC intervals include zero; do not select the smallest p-value."
+    },
+    {
+      "check": "Weak-IV-robust inversion",
+      "what_could_overturn": "A Wald-based conclusion could be overturned by an unbounded or zero-containing AR set.",
+      "observed_result": "[-0.782, 7.933] pp/$1",
+      "implication": "The primary AR set is bounded but contains zero, supporting the cautious conclusion."
+    },
+    {
+      "check": "Incremental fixed effects",
+      "what_could_overturn": "Large changes after route adjustment challenge a stable-effect reading.",
+      "observed_result": "Area/post IV=0.55; full IV=3.47 pp/$1; all date intervals include zero.",
+      "implication": "Route adjustment changes composition and weighting; retain all steps and justify controls."
+    },
+    {
+      "check": "Both-period route support",
+      "what_could_overturn": "One-period routes could drive the result in an unbalanced trip sample.",
+      "observed_result": "Removed 37 trips; restricted IV=3.464 pp/$1.",
+      "implication": "This narrow support restriction barely changes the estimate; it does not correct endogenous selection."
+    },
+    {
+      "check": "Raw control-area bill decline",
+      "what_could_overturn": "A control-specific price shock would undermine the counterfactual comparison.",
+      "observed_result": "NewArea bill change=+0.107; control=-1.009 dollars.",
+      "implication": "Relative relevance is present, but the control decline needs substantive explanation."
+    }
+  ],
+  "validation": {
+    "status": "PASS",
+    "real_trip_subset_n": 1741,
+    "full_FE_rank": 328,
+    "checks": [
+      "Dense statsmodels IV2SLS coefficient",
+      "Dense full-FE conventional IV SE",
+      "Structural-error date-cluster sandwich SE",
+      "Analytic AR confidence-set inversion at five candidate nulls"
+    ]
+  },
+  "decision_threshold_pp": 1.0,
+  "identified_bill_response_pp": 3.9934616570242625,
+  "causal_status": "Suggestive conditional estimate; exclusion, comparison and dependence assumptions remain unresolved",
+  "scope": "Completed local nonshared trips, 9 new and 8 control tracts, one date; not Uber-only or true any-tip incidence",
+  "nonlinearity": "Local IV summary; unrestricted nonlinear price-response curve is not identified by one binary instrument.",
+  "review_diagnostics": {
+    "group_period_means": [
+      {
+        "NewArea": 0,
+        "post": 0,
+        "trips": 867,
+        "mean_bill": 11.296066897347174,
+        "tip_probability": 0.36562860438292966,
+        "positive_tip_pct": 36.562860438292965
+      },
+      {
+        "NewArea": 0,
+        "post": 1,
+        "trips": 1002,
+        "mean_bill": 10.28690618762475,
+        "tip_probability": 0.35429141716566864,
+        "positive_tip_pct": 35.42914171656687
+      },
+      {
+        "NewArea": 1,
+        "post": 0,
+        "trips": 7623,
+        "mean_bill": 11.761870654597928,
+        "tip_probability": 0.30171848353666536,
+        "positive_tip_pct": 30.171848353666537
+      },
+      {
+        "NewArea": 1,
+        "post": 1,
+        "trips": 6903,
+        "mean_bill": 11.869009126466754,
+        "tip_probability": 0.2965377372157033,
+        "positive_tip_pct": 29.65377372157033
+      }
+    ],
+    "weekly_group_means": [
+      {
+        "NewArea": 0,
+        "week": -6,
+        "trips": 109,
+        "mean_bill": 10.104587155963303,
+        "tip_probability": 0.3302752293577982,
+        "positive_tip_pct": 33.02752293577982
+      },
+      {
+        "NewArea": 0,
+        "week": -5,
+        "trips": 184,
+        "mean_bill": 11.504782608695653,
+        "tip_probability": 0.40217391304347827,
+        "positive_tip_pct": 40.21739130434783
+      },
+      {
+        "NewArea": 0,
+        "week": -4,
+        "trips": 196,
+        "mean_bill": 12.604897959183674,
+        "tip_probability": 0.3469387755102041,
+        "positive_tip_pct": 34.69387755102041
+      },
+      {
+        "NewArea": 0,
+        "week": -3,
+        "trips": 174,
+        "mean_bill": 11.564827586206896,
+        "tip_probability": 0.3333333333333333,
+        "positive_tip_pct": 33.33333333333333
+      },
+      {
+        "NewArea": 0,
+        "week": -2,
+        "trips": 64,
+        "mean_bill": 10.2425,
+        "tip_probability": 0.40625,
+        "positive_tip_pct": 40.625
+      },
+      {
+        "NewArea": 0,
+        "week": -1,
+        "trips": 140,
+        "mean_bill": 10.264642857142857,
+        "tip_probability": 0.39285714285714285,
+        "positive_tip_pct": 39.285714285714285
+      },
+      {
+        "NewArea": 0,
+        "week": 0,
+        "trips": 137,
+        "mean_bill": 10.405401459854014,
+        "tip_probability": 0.32116788321167883,
+        "positive_tip_pct": 32.11678832116788
+      },
+      {
+        "NewArea": 0,
+        "week": 1,
+        "trips": 176,
+        "mean_bill": 10.461761363636363,
+        "tip_probability": 0.375,
+        "positive_tip_pct": 37.5
+      },
+      {
+        "NewArea": 0,
+        "week": 2,
+        "trips": 205,
+        "mean_bill": 9.977658536585366,
+        "tip_probability": 0.33170731707317075,
+        "positive_tip_pct": 33.170731707317074
+      },
+      {
+        "NewArea": 0,
+        "week": 3,
+        "trips": 169,
+        "mean_bill": 10.58603550295858,
+        "tip_probability": 0.38461538461538464,
+        "positive_tip_pct": 38.46153846153847
+      },
+      {
+        "NewArea": 0,
+        "week": 4,
+        "trips": 165,
+        "mean_bill": 9.83630303030303,
+        "tip_probability": 0.36363636363636365,
+        "positive_tip_pct": 36.36363636363637
+      },
+      {
+        "NewArea": 0,
+        "week": 5,
+        "trips": 150,
+        "mean_bill": 10.5548,
+        "tip_probability": 0.3466666666666667,
+        "positive_tip_pct": 34.66666666666667
+      },
+      {
+        "NewArea": 1,
+        "week": -6,
+        "trips": 1031,
+        "mean_bill": 10.78952473326867,
+        "tip_probability": 0.31328806983511154,
+        "positive_tip_pct": 31.328806983511154
+      },
+      {
+        "NewArea": 1,
+        "week": -5,
+        "trips": 1454,
+        "mean_bill": 12.737207702888584,
+        "tip_probability": 0.2977991746905089,
+        "positive_tip_pct": 29.779917469050893
+      },
+      {
+        "NewArea": 1,
+        "week": -4,
+        "trips": 1647,
+        "mean_bill": 13.172125075895568,
+        "tip_probability": 0.33090467516697025,
+        "positive_tip_pct": 33.090467516697025
+      },
+      {
+        "NewArea": 1,
+        "week": -3,
+        "trips": 1445,
+        "mean_bill": 12.151190311418686,
+        "tip_probability": 0.2906574394463668,
+        "positive_tip_pct": 29.06574394463668
+      },
+      {
+        "NewArea": 1,
+        "week": -2,
+        "trips": 769,
+        "mean_bill": 10.42148244473342,
+        "tip_probability": 0.2925877763328999,
+        "positive_tip_pct": 29.258777633289988
+      },
+      {
+        "NewArea": 1,
+        "week": -1,
+        "trips": 1277,
+        "mean_bill": 9.98415035238841,
+        "tip_probability": 0.27721221613155833,
+        "positive_tip_pct": 27.721221613155834
+      },
+      {
+        "NewArea": 1,
+        "week": 0,
+        "trips": 974,
+        "mean_bill": 11.829455852156057,
+        "tip_probability": 0.2618069815195072,
+        "positive_tip_pct": 26.180698151950722
+      },
+      {
+        "NewArea": 1,
+        "week": 1,
+        "trips": 1352,
+        "mean_bill": 11.776205621301775,
+        "tip_probability": 0.3084319526627219,
+        "positive_tip_pct": 30.84319526627219
+      },
+      {
+        "NewArea": 1,
+        "week": 2,
+        "trips": 1275,
+        "mean_bill": 11.584839215686275,
+        "tip_probability": 0.32862745098039214,
+        "positive_tip_pct": 32.86274509803921
+      },
+      {
+        "NewArea": 1,
+        "week": 3,
+        "trips": 1216,
+        "mean_bill": 12.260131578947368,
+        "tip_probability": 0.30756578947368424,
+        "positive_tip_pct": 30.756578947368425
+      },
+      {
+        "NewArea": 1,
+        "week": 4,
+        "trips": 1160,
+        "mean_bill": 11.86818103448276,
+        "tip_probability": 0.2853448275862069,
+        "positive_tip_pct": 28.534482758620687
+      },
+      {
+        "NewArea": 1,
+        "week": 5,
+        "trips": 926,
+        "mean_bill": 11.924805615550756,
+        "tip_probability": 0.2710583153347732,
+        "positive_tip_pct": 27.10583153347732
+      }
+    ],
+    "nested_fixed_effects": [
+      {
+        "Controls": "Area + post",
+        "N": 16395,
+        "FS ($)": 1.1162991815912324,
+        "FS date SE": 0.21843685419274883,
+        "FS CI low": 0.6818370640938687,
+        "FS CI high": 1.5507612990885962,
+        "Conventional F": 22.050119709980116,
+        "Partial R2": 0.001343450458577311,
+        "RF (pp)": 0.6156440896298732,
+        "RF date SE": 2.330429773375934,
+        "RF CI low": -4.019487000137579,
+        "RF CI high": 5.250775179397324,
+        "IV (pp/$1)": 0.5515045605894839,
+        "IV date SE": 2.076700806859026,
+        "IV CI low": -3.5789698197104274,
+        "IV CI high": 4.681978940889395,
+        "IV p-value": 0.7912307068932991,
+        "Date AR set (pp/$1)": "[-4.078, 4.895]"
+      },
+      {
+        "Controls": "Route + post",
+        "N": 16395,
+        "FS ($)": 1.0815842178100452,
+        "FS date SE": 0.1914422492098999,
+        "FS CI low": 0.7008132839052841,
+        "FS CI high": 1.4623551517148063,
+        "Conventional F": 24.99944233256431,
+        "Partial R2": 0.0015494882358175754,
+        "RF (pp)": 3.412298630389468,
+        "RF date SE": 2.4358494975088187,
+        "RF CI low": -1.4325080507154524,
+        "RF CI high": 8.257105311494389,
+        "IV (pp/$1)": 3.1549079343063764,
+        "IV date SE": 2.247047418310697,
+        "IV CI low": -1.3143790048600328,
+        "IV CI high": 7.624194873472787,
+        "IV p-value": 0.16404257129394234,
+        "Date AR set (pp/$1)": "[-1.418, 8.141]"
+      },
+      {
+        "Controls": "Route + date",
+        "N": 16395,
+        "FS ($)": 1.0429029339638407,
+        "FS date SE": 0.17787065786823844,
+        "FS CI low": 0.6891253493906176,
+        "FS CI high": 1.3966805185370639,
+        "Conventional F": 24.939379984475725,
+        "Partial R2": 0.0015536677154146528,
+        "RF (pp)": 3.8453646747683665,
+        "RF date SE": 2.4377478563309447,
+        "RF CI low": -1.003217765682103,
+        "RF CI high": 8.693947115218837,
+        "IV (pp/$1)": 3.6871740883430024,
+        "IV date SE": 2.3481626271799945,
+        "IV CI low": -0.9832269344284515,
+        "IV CI high": 8.357575111114457,
+        "IV p-value": 0.12016439728790174,
+        "Date AR set (pp/$1)": "[-1.015, 8.929]"
+      },
+      {
+        "Controls": "Route + date + hour/week",
+        "N": 16395,
+        "FS ($)": 1.1517879482763205,
+        "FS date SE": 0.18744558612544424,
+        "FS CI low": 0.7789662165014524,
+        "FS CI high": 1.5246096800511886,
+        "Conventional F": 31.879425452520742,
+        "Partial R2": 0.0019964720801756153,
+        "RF (pp)": 3.9934616570242625,
+        "RF date SE": 2.4275552361317994,
+        "RF CI low": -0.8348480717955062,
+        "RF CI high": 8.82177138584403,
+        "IV (pp/$1)": 3.467184791263511,
+        "IV date SE": 2.07220747179147,
+        "IV CI low": -0.6543525263081801,
+        "IV CI high": 7.588722108835203,
+        "IV p-value": 0.0980562405480029,
+        "Date AR set (pp/$1)": "[-0.782, 7.933]"
+      }
+    ],
+    "sample_support": [
+      {
+        "Quantity": "All primary trips",
+        "Count": 16395
+      },
+      {
+        "Quantity": "NewArea=1 trips, all dates",
+        "Count": 14526
+      },
+      {
+        "Quantity": "NewArea=0 control trips, all dates",
+        "Count": 1869
+      },
+      {
+        "Quantity": "Z=1 trips",
+        "Count": 6903
+      },
+      {
+        "Quantity": "Z=0 trips",
+        "Count": 9492
+      },
+      {
+        "Quantity": "Origin clusters",
+        "Count": 17
+      },
+      {
+        "Quantity": "Smallest origin cluster",
+        "Count": 102
+      },
+      {
+        "Quantity": "Largest origin cluster",
+        "Count": 3450
+      },
+      {
+        "Quantity": "Routes in both periods",
+        "Count": 269
+      },
+      {
+        "Quantity": "Trips on routes in both periods",
+        "Count": 16358
+      },
+      {
+        "Quantity": "Trips on one-period routes",
+        "Count": 37
+      }
+    ],
+    "common_route_comparison": [
+      {
+        "Sample": "Primary",
+        "N": 16395,
+        "Routes": 284,
+        "FS ($)": 1.1517879482763205,
+        "FS date SE": 0.18744558612544424,
+        "FS CI low": 0.7789662165014524,
+        "FS CI high": 1.5246096800511886,
+        "Conventional F": 31.879425452520742,
+        "Partial R2": 0.0019964720801756153,
+        "RF (pp)": 3.9934616570242625,
+        "RF date SE": 2.4275552361317994,
+        "RF CI low": -0.8348480717955062,
+        "RF CI high": 8.82177138584403,
+        "IV (pp/$1)": 3.467184791263511,
+        "IV date SE": 2.07220747179147,
+        "95% CI low": -0.6543525263081801,
+        "95% CI high": 7.588722108835203,
+        "Date AR set (pp/$1)": "[-0.782, 7.933]"
+      },
+      {
+        "Sample": "Both-period routes only",
+        "N": 16358,
+        "Routes": 269,
+        "FS ($)": 1.1520887719696582,
+        "FS date SE": 0.1873659683591196,
+        "FS CI low": 0.7794253967297973,
+        "FS CI high": 1.5247521472095191,
+        "Conventional F": 31.873139678886545,
+        "Partial R2": 0.001998833140066769,
+        "RF (pp)": 3.9910530400278548,
+        "RF date SE": 2.427456987609144,
+        "RF CI low": -0.8370612764318907,
+        "RF CI high": 8.8191673564876,
+        "IV (pp/$1)": 3.464188816982034,
+        "IV date SE": 2.0715379774625875,
+        "95% CI low": -0.6560169032964546,
+        "95% CI high": 7.584394537260522,
+        "Date AR set (pp/$1)": "[-0.784, 7.928]"
+      }
+    ],
+    "new_diagnostics_status": "Added after primary estimation for transparency, not selected by significance"
+  },
+  "schema_version": 1,
+  "estimand": "Conditional local IV bill response on completed nonshared rides",
+  "baseline": 0.3061299176578225,
+  "input_sha256": "787286c9fe03b35f117dc29f497fddc80380b0aebb4318bb02c06bac6378c6b5",
+  "primary_inference": {
+    "covariance": "date-cluster CR1",
+    "confidence_level": 0.95,
+    "reference_df": 83,
+    "interval": "Wald t; conditional on IV and dependence assumptions"
+  }
+}
